@@ -25,10 +25,12 @@ public:
         }
 
 
-        int max = -1;
+        int max = 0;
+        int anotar = 0;
         int indice_nigi = -1;
-        int anotar = -1;
         int indice_anotar = -1;
+        int tachar=-1;
+        int lanzar=-1;
 
 
         for(size_t i=0; i<actuacionesPosibles.size(); ++i)
@@ -37,61 +39,27 @@ public:
             {
                 max = actuacionesPosibles[i].anotacion.puntos;
                 indice_nigi = i;
-            }
-        }
-
-        if(indice_nigi != -1)
-        {
-            return indice_nigi;
-        }
-        for(size_t i=0; i<actuacionesPosibles.size(); ++i){
-            if(actuacionesPosibles[i].anotacion.puntos > anotar && actuacionesPosibles[i].accion == "anotar")
+            }else if(actuacionesPosibles[i].anotacion.puntos > anotar && actuacionesPosibles[i].accion == "anotar")
             {
                 anotar = actuacionesPosibles[i].anotacion.puntos;
                 indice_anotar = i;
-            }
-        }
-
-        if(indice_anotar != -1)
-        {
-            return indice_anotar;
-        }
-
-        for(size_t i = 0; i < actuacionesPosibles.size(); ++i)
-        {
-            if(actuacionesPosibles[i].accion == "anotar" && actuacionesPosibles[i].anotacion.juego == "poker" && actuacionesPosibles[i].anotacion.puntos == 45)
+            }else if(actuacionesPosibles[i].accion == "anotar" && actuacionesPosibles[i].anotacion.puntos == 0 && tachar = -1)
             {
-                return i;
-            }else if(actuacionesPosibles[i].accion == "anotar" && actuacionesPosibles[i].anotacion.juego == "full" && actuacionesPosibles[i].anotacion.puntos == 35)
+                tachar = i;
+            }else if(actuacionesPosibles[i] == "lanzar" && lanzar == -1)
             {
-                return i;
-            }else if(actuacionesPosibles[i].accion == "anotar" && actuacionesPosibles[i].anotacion.juego == "escalera" && actuacionesPosibles[i].anotacion.puntos == 25)
-            {
-                return i;
+                lanzar = i;
             }
         }
 
-
-
-
-        for (size_t i = 0; i < actuacionesPosibles.size(); ++i) {
-            if (actuacionesPosibles[i].accion == "anotar" && 
-                actuacionesPosibles[i].anotacion.puntos >= 16){
-                return i;
-            }
-        }
-
-        // 3. De lo contrario, por defecto volver a lanzar dados (generalmente la primera opción de lanzamiento)
-        for (size_t i = 0; i < actuacionesPosibles.size(); ++i) {
-            if (actuacionesPosibles[i].accion == "lanzar") {
-                return 30;
-            }
-        }
-
+        if(max >= 16 && indice_nigi != -1) return indice_nigi;
+        if(anotar >= 16 && indice_anotar != -1) return indice_anotar;
+        if(lanzar != -1) return lanzar;
+        if(indice_nigi != -1) return indice_nigi;
+        if(indice_anotar != -1) return indice_anotar;
+        if(tachar != -1) return tachar;
 
         // 4. Retorno de emergencia (último elemento disponible)
         return actuacionesPosibles.size() - 1;
-
-        
     }
 };
