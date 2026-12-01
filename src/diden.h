@@ -19,7 +19,10 @@ public:
                 return i;
             }
         }
-
+        for(size_t i=0; i<actuacionesPosibles.size(); ++i)
+        {
+            if(actuacionesPosibles[i].seRespeta) return i;
+        }
 
 
         int max = -1;
